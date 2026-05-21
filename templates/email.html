@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <!-- Send Email Section Form -->
+    <div class="col-md-6 mb-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h4 class="fw-bold mb-3 text-success">Outbound Mail Terminal (Send)</h4>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Recipient Address</label>
+                    <input type="email" name="to" class="form-control" placeholder="user@domain.com" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Subject Line</label>
+                    <input type="text" name="subject" class="form-control" placeholder="Enter notification header" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email Body Narrative</label>
+                    <textarea name="body" rows="4" class="form-control" placeholder="Type transactional text content..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Dispatch Outbound Packet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Receive Mock Inbox Section -->
+    <div class="col-md-6 mb-4">
+        <div class="card p-4 shadow-sm border-0 h-100">
+            <h4 class="fw-bold mb-3 text-secondary">Inbound Queue Server (Receive simulation)</h4>
+            <div class="overflow-auto" style="max-height: 400px;">
+                {% for mail in inbox %}
+                <div class="border rounded p-3 mb-3 bg-white shadow-xs">
+                    <div class="d-flex justify-content-between mb-1">
+                        <strong class="text-primary">{{ mail.sender }}</strong>
+                        <span class="badge bg-light text-dark">ID: #0{{ mail.id }}</span>
+                    </div>
+                    <h6 class="fw-bold mb-2">{{ mail.subject }}</h6>
+                    <p class="small text-muted mb-0">{{ mail.body }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

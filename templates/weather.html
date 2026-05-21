@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row max-width-container" style="max-width: 600px; margin: 0 auto;">
+    <div class="col-12">
+        <div class="card p-4 shadow-sm border-0">
+            <h4 class="fw-bold mb-3 text-primary">OpenWeatherMap Search Engine</h4>
+            
+            <form method="POST" class="input-group mb-4">
+                <input type="text" name="city" class="form-control" placeholder="Enter target city (e.g., Cebu, London)" required>
+                <button class="btn btn-primary" type="submit">Query Metrics</button>
+            </form>
+
+            {% if weather %}
+            <div class="bg-light p-3 rounded text-center border">
+                <h3 class="fw-bold text-dark m-0">{{ weather.city }}</h3>
+                <h1 class="display-3 fw-bold text-primary my-2">{{ weather.temp }}&deg;C</h1>
+                <p class="text-secondary fw-semibold mb-1">{{ weather.desc }}</p>
+                <small class="text-muted">Relative Humidity: {{ weather.humidity }}%</small>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
